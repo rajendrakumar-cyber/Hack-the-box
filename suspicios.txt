@@ -1,0 +1,203 @@
+─(white㉿white)-[~/white/Documents/htb]
+└─$ ssh root@154.57.164.83 -p 34877
+The authenticity of host '[154.57.164.83]:34877 ([154.57.164.83]:34877)' can't be established.
+ED25519 key fingerprint is: SHA256:7VUgjke+2YfhgkWMQGfo58JiJLYPHu6iqze+23j97NA
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? hackthebox
+Please type 'yes', 'no' or the fingerprint: yes
+Warning: Permanently added '[154.57.164.83]:34877' (ED25519) to the list of known hosts.
+root@154.57.164.83's password: 
+Welcome to Ubuntu 24.04 LTS (GNU/Linux 6.18.24-talos x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+This system has been minimized by removing packages and content that are
+not required on a system that users do not log into.
+
+To restore this content, you can run the 'unminimize' command.
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:~# ls
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:~# ls -la
+total 8
+drwx------. 1 root root   20 Dec 20 10:02 .
+drwxr-xr-x. 1 root root   40 Dec 20 10:00 ..
+-rw-r--r--. 1 root root 3106 Apr 22  2024 .bashrc
+drwx------. 2 root root   34 Dec 20 10:02 .cache
+-rw-r--r--. 1 root root  161 Apr 22  2024 .profile
+drwx------. 2 root root    6 Jul 24  2024 .ssh
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:~# ls /
+bin  boot  dev  etc  home  lib  lib.usr-is-merged  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:~# cd home
+-bash: cd: home: No such file or directory
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:~# cd /home
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# ls
+ubuntu
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# whoami
+root
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# cat /etc/hostname
+ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# cat /etc/ld.so.preload
+/lib/x86_64-linux-gnu/libc.hook.so.6
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# env | grep PRELOAD
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# ldd $(which ls)
+        linux-vdso.so.1 (0x00007f79d07ce000)
+        /lib/x86_64-linux-gnu/libc.hook.so.6 (0x00007f79d079b000)
+        libselinux.so.1 => /lib/x86_64-linux-gnu/libselinux.so.1 (0x00007f79d076b000)
+        libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f79d0559000)
+        libpcre2-8.so.0 => /lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007f79d04bf000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007f79d07d0000)
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# ldd $(which cat)
+        linux-vdso.so.1 (0x00007f48cdf0d000)
+        /lib/x86_64-linux-gnu/libc.hook.so.6 (0x00007f48cdef4000)
+        libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f48cdcdf000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007f48cdf0f000)
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# cp /path/to/suspicious.so /tmp/
+cp: cannot stat '/path/to/suspicious.so': No such file or directory
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# echo -n > /etc/ld.so.preload
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# cat /etc/ld.so.preload
+# Should be empty
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# cat /etc/ld.so.preload
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# ls -la /
+total 0
+drwxr-xr-x.    1 root root  51 Dec 20 10:00 .
+drwxr-xr-x.    1 root root  51 Dec 20 10:00 ..
+lrwxrwxrwx.    1 root root   7 Apr 22  2024 bin -> usr/bin
+drwxr-xr-x.    2 root root   6 Apr 22  2024 boot
+drwxr-xr-x.    5 root root 340 Dec 20 10:00 dev
+drwxr-xr-x.    1 root root  27 Jul 24  2024 etc
+drwxr-xr-x.    3 root root  20 Jun  5  2024 home
+lrwxrwxrwx.    1 root root   7 Apr 22  2024 lib -> usr/lib
+drwxr-xr-x.    2 root root   6 Apr  8  2024 lib.usr-is-merged
+lrwxrwxrwx.    1 root root   9 Apr 22  2024 lib64 -> usr/lib64
+drwxr-xr-x.    2 root root   6 Jun  5  2024 media
+drwxr-xr-x.    2 root root   6 Jun  5  2024 mnt
+drwxr-xr-x.    2 root root   6 Jun  5  2024 opt
+dr-xr-xr-x. 1159 root root   0 Dec 20 10:00 proc
+drwx------.    1 root root  20 Dec 20 10:02 root
+drwxr-xr-x.    1 root root  42 Dec 20 10:02 run
+lrwxrwxrwx.    1 root root   8 Apr 22  2024 sbin -> usr/sbin
+drwxr-xr-x.    2 root root   6 Jun  5  2024 srv
+dr-xr-xr-x.   13 root root   0 Dec 11 15:00 sys
+drwxrwxrwt.    1 root root   6 Jul 24  2024 tmp
+drwxr-xr-x.    1 root root  17 Jun  5  2024 usr
+drwxr-xr-x.    1 root root  17 Jul 24  2024 var
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# find / -name "flag*" 2>/dev/null
+find / -name "*.flag" 2>/dev/null
+find / -name "*.txt" 2>/dev/null
+usr/share/vim/vim91/tutor/README.ru.utf-8.txt
+/var/pr3l04d_/flag.txt
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# cat /flag
+cat /root/flag.txt
+cat /home/*/flag*
+ls -la /root/
+cat: /flag: No such file or directory
+cat: /root/flag.txt: No such file or directory
+cat: '/home/*/flag*': No such file or directory
+total 8
+drwx------. 1 root root   20 Dec 20 10:02 .
+drwxr-xr-x. 1 root root   51 Dec 20 10:00 ..
+-rw-r--r--. 1 root root 3106 Apr 22  2024 .bashrc
+drwx------. 2 root root   34 Dec 20 10:02 .cache
+-rw-r--r--. 1 root root  161 Apr 22  2024 .profile
+drwx------. 2 root root    6 Jul 24  2024 .ssh
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# strings /lib/x86_64-linux-gnu/libc.hook.so.6 | grep -i flag
+strings /lib/x86_64-linux-gnu/libc.hook.so.6 | grep -i hidden
+strings /lib/x86_64-linux-gnu/libc.hook.so.6 | grep -i HTB
+-bash: strings: command not found
+-bash: strings: command not found
+-bash: strings: command not found
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# strings /lib/x86_64-linux-gnu/libc.hook.so.6 | grep -i /
+-bash: strings: command not found
+root@ng-2466235-forensicssuspiciousthreatmp-cij8r-674d4494c9-bjx4x:/home# cat /var/pr3l04d_/flag.txt
+HTB{Us3rL4nd_R00tK1t_R3m0v3dd!}
+root@ng-2466235-forensicssuspicioust
+Full Manual Walkthrough
+Step 1: Connect and observe
+bash
+
+Copy
+ssh root@154.57.164.83 -p 34877
+# Password: hackthebox
+Immediately notice: normal commands work but something feels "off."
+
+Step 2: Discover the preload hook
+bash
+
+Copy
+cat /etc/ld.so.preload
+Output: /lib/x86_64-linux-gnu/libc.hook.so.6
+
+This is the smoking gun. ld.so.preload tells the dynamic linker to inject this library into every process that uses libc. This is a classic userland rootkit technique.
+
+Step 3: Confirm the hook is active
+bash
+
+Copy
+ldd $(which ls)
+ldd $(which cat)
+Both show /lib/x86_64-linux-gnu/libc.hook.so.6 loaded — meaning every command you run is affected by this malicious library.
+
+Step 4: Remove the hook
+bash
+
+Copy
+echo -n > /etc/ld.so.preload
+This clears the preload file. No more injected library.
+
+Step 5: Verify cleanup
+bash
+
+Copy
+cat /etc/ld.so.preload
+# Should be empty
+Step 6: Now see what was hidden
+bash
+
+Copy
+ls -la /
+With the rootkit disabled, all directories appear normally.
+
+Step 7: Find the hidden data
+bash
+
+Copy
+find / -name "flag*" 2>/dev/null
+Results: /var/pr3l04d_/flag.txt
+
+The directory pr3l04d_ (obfuscated "preload_") was hidden by the rootkit's hooked readdir/getdents functions.
+
+Step 8: Read the flag
+bash
+
+Copy
+cat /var/pr3l04d_/flag.txt
+Output: HTB{Us3rL4nd_R00tK1t_R3m0v3dd!}
+
+Key Takeaways
+Technique	What it does
+/etc/ld.so.preload	Forces a shared library into every process
+libc.hook.so.6	Hooks readdir/getdents to hide files/dirs
+Obfuscated names	pr3l04d_ instead of preload to avoid detection
+SSH errors	The rootkit also broke normal library loading
+How to prevent this in real life
+bash
+
+Copy
+# Check ld.so.preload regularly
+cat /etc/ld.so.preload
+
+# Monitor for unexpected .so files in library paths
+ldconfig -p | grep -v /usr
+
+# Use tools that don't rely on libc hooks
+python3 -c "import os; print(os.listdir('/'))"
+You solved it cleanly — well done!
